@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bhasha-Mesh | BharatGen Hackathon Deck</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --surface: #0f172a;
+      --surface-2: #162036;
+      --border: rgba(148, 163, 184, 0.18);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --saffron: #f97316;
+      --amber: #f59e0b;
+      --emerald: #10b981;
+      --indigo: #6366f1;
+      --rose: #ef4444;
+      --cyan: #06b6d4;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at 15% 15%, #131c35 0%, var(--bg) 55%);
+      color: var(--text);
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      user-select: none;
+    }
+
+    .topbar {
+      height: 48px;
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      background: rgba(7, 11, 20, 0.85);
+      backdrop-filter: blur(8px);
+      z-index: 20;
+      font-size: 0.85rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--saffron), var(--emerald));
+      box-shadow: 0 0 12px rgba(249, 115, 22, 0.6);
+    }
+
+    .top-meta { color: var(--muted); display: flex; align-items: center; gap: 16px; }
+    .pill {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: rgba(99, 102, 241, 0.16);
+      color: #a5b4fc;
+      border: 1px solid rgba(99, 102, 241, 0.35);
+    }
+
+    .deck {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      padding: 34px 56px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      opacity: 0;
+      transform: translateX(36px) scale(0.985);
+      pointer-events: none;
+      transition: opacity 0.36s ease, transform 0.36s ease;
+    }
+
+    .slide.active {
+      opacity: 1;
+      transform: translateX(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .slide.prev {
+      opacity: 0;
+      transform: translateX(-36px) scale(0.985);
+    }
+
+    .kicker {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--saffron);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 4.2vw, 3.4rem);
+      line-height: 1.08;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+
+    h2 {
+      font-size: clamp(1.5rem, 2.7vw, 2.25rem);
+      line-height: 1.15;
+      font-weight: 750;
+      margin-bottom: 18px;
+      letter-spacing: -0.015em;
+    }
+
+    .gradient-text {
+      background: linear-gradient(95deg, #ffffff 10%, #fdba74 52%, #6ee7b7 95%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .lead {
+      font-size: 1.12rem;
+      color: #cbd5e1;
+      max-width: 820px;
+      line-height: 1.55;
+      margin-bottom: 26px;
+    }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .grid-asymmetric { display: grid; grid-template-columns: 1.25fr 0.95fr; gap: 24px; align-items: center; }
+
+    .card {
+      background: linear-gradient(180deg, rgba(22, 32, 54, 0.92), rgba(15, 23, 42, 0.95));
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.28);
+    }
+
+    .card h3 {
+      font-size: 1.02rem;
+      margin-bottom: 8px;
+      color: #f8fafc;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card p, .card li {
+      color: #cbd5e1;
+      font-size: 0.93rem;
+      line-height: 1.52;
+    }
+
+    .card ul { padding-left: 18px; margin-top: 8px; }
+    .card li { margin-bottom: 6px; }
+
+    .stat-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 8px; }
+    .stat {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+    .stat-val { font-size: 1.7rem; font-weight: 800; color: var(--emerald); }
+    .stat-val.saffron { color: var(--saffron); }
+    .stat-val.indigo { color: #818cf8; }
+    .stat-label { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .badge-red { background: rgba(239, 68, 68, 0.16); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.35); }
+    .badge-amber { background: rgba(245, 158, 11, 0.16); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.35); }
+    .badge-green { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.35); }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      margin-top: 6px;
+    }
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    th { color: #94a3b8; font-weight: 600; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; }
+    td { color: #e2e8f0; }
+
+    code {
+      font-family: Consolas, "Cascadia Code", monospace;
+      background: rgba(148, 163, 184, 0.14);
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 0.85em;
+      color: #fde68a;
+    }
+
+    pre {
+      background: #050811;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-family: Consolas, "Cascadia Code", monospace;
+      font-size: 0.8rem;
+      line-height: 1.48;
+      color: #cbd5e1;
+      overflow-x: auto;
+    }
+
+    .shot-frame {
+      background: #050811;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 12px;
+      padding: 8px;
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    .shot-frame img {
+      width: 100%;
+      max-height: 410px;
+      object-fit: cover;
+      object-position: top center;
+      border-radius: 8px;
+      display: block;
+    }
+
+    .shot-caption {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 6px;
+      text-align: center;
+    }
+
+    .arch-box {
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .footer-bar {
+      height: 52px;
+      padding: 0 28px;
+      border-top: 1px solid var(--border);
+      background: rgba(7, 11, 20, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 20;
+    }
+
+    .controls { display: flex; align-items: center; gap: 10px; }
+    .btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover { background: #1e293b; border-color: rgba(148, 163, 184, 0.4); }
+
+    .dots { display: flex; align-items: center; gap: 8px; }
+    .dot {
+      width: 9px; height: 9px;
+      border-radius: 50%;
+      background: rgba(148, 163, 184, 0.3);
+      cursor: pointer;
+      transition: transform 0.18s ease, background 0.18s ease;
+    }
+    .dot.active { background: var(--saffron); transform: scale(1.25); }
+
+    .progress-track {
+      position: fixed;
+      top: 48px;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: rgba(148, 163, 184, 0.1);
+      z-index: 25;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--saffron), var(--emerald));
+      width: 11%;
+      transition: width 0.3s ease;
+    }
+
+    .overview-overlay {
+      position: fixed;
+      inset: 48px 0 52px 0;
+      background: rgba(5, 8, 17, 0.96);
+      z-index: 40;
+      padding: 28px 40px;
+      display: none;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      overflow-y: auto;
+    }
+    .overview-overlay.open { display: grid; }
+    .thumb {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .thumb:hover { border-color: var(--saffron); transform: translateY(-2px); }
+    .thumb-num { font-size: 0.74rem; color: var(--saffron); font-weight: 700; }
+    .thumb-title { font-size: 0.98rem; font-weight: 700; margin-top: 6px; }
+    .thumb-sub { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span>BHASHA-MESH</span>
+      <span class="pill">BharatGen Param2-17B-A2.4B-Thinking</span>
+    </div>
+    <div class="top-meta">
+      <span>Cross-Lingual Land Record Auditor</span>
+      <span id="slideCounter">1 / 9</span>
+    </div>
+  </header>
+
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+  <main class="deck" id="deck">
+
+    <!-- Slide 1 -->
+    <section class="slide active" data-title="Bhasha-Mesh Overview">
+      <div class="kicker">BharatGen Hackathon Submission</div>
+      <h1><span class="gradient-text">Bhasha-Mesh</span><br/>Cross-Lingual Indian Land Record Discrepancy Auditor</h1>
+      <p class="lead">
+        Auditing Marathi (7/12), Hindi (खतौनी), and English property deeds side by side — combining
+        <strong>Param2-17B-A2.4B-Thinking</strong> reasoning with deterministic Indian land-unit verification
+        and strict Pydantic v2 guardrails.
+      </p>
+      <div class="stat-row">
+        <div class="stat">
+          <div class="stat-val saffron">3 Scripts</div>
+          <div class="stat-label">Marathi, Hindi &amp; English cross-lingual entity matching</div>
+        </div>
+        <div class="stat">
+          <div class="stat-val">100%</div>
+          <div class="stat-label">Strict schema enforcement (<code>extra="forbid"</code>)</div>
+        </div>
+        <div class="stat">
+          <div class="stat-val indigo">Zero Guess</div>
+          <div class="stat-label">Abstains on ambiguous regional units like <code>bigha</code></div>
+        </div>
+        <div class="stat">
+          <div class="stat-val">Offline-Safe</div>
+          <div class="stat-label">Live Param 2 API + deterministic cached replay</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 2 -->
+    <section class="slide" data-title="The Problem">
+      <div class="kicker">Problem Statement</div>
+      <h2>Why Property Due Diligence Fails Across Indian Languages</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h3><span class="badge badge-red">1</span> Regional Unit Drift</h3>
+          <p>
+            Historical 7/12 extracts record land in <code>गुंठे</code> (gunthe) or <code>बीघा</code> (bigha),
+            while modern layout plans and sale agreements switch to <code>sq.m.</code> or <code>hectares</code>.
+            Subtle losses (e.g., 12 gunthe = 1,214 sq.m. vs. 1,050 sq.m.) hide in unit conversions.
+          </p>
+        </div>
+        <div class="card">
+          <h3><span class="badge badge-amber">2</span> Silent Heirship Omissions</h3>
+          <p>
+            Vernacular Khatauni mutations often list multiple joint heirs (e.g., brother + sister) with
+            co-sharer consent clauses, while an English NOC draft lists only a single seller across scripts.
+          </p>
+        </div>
+        <div class="card">
+          <h3><span class="badge badge-red">3</span> Unmutated Encumbrances</h3>
+          <p>
+            Subdivision suffixes (<code>142/2</code> vs. <code>142/2A</code>), road-widening strips, and pending
+            revenue phalani notes frequently appear in one document and vanish in the translated counterpart.
+          </p>
+        </div>
+      </div>
+      <div class="card" style="margin-top: 18px; border-color: rgba(249,115,22,0.35);">
+        <h3>Why Naive LLMs Are Unsafe Here</h3>
+        <p>
+          Standard LLMs hallucinate regional unit conversions (e.g., guessing 1 Bigha without knowing the state)
+          and produce free-form prose that cannot be audited. Bhasha-Mesh enforces deterministic math + explicit abstention.
+        </p>
+      </div>
+    </section>
+
+    <!-- Slide 3 -->
+    <section class="slide" data-title="System Architecture">
+      <div class="kicker">Architecture</div>
+      <h2>Hybrid Reasoning + Deterministic Guardrail Pipeline</h2>
+      <div class="arch-box">
+        <svg viewBox="0 0 1120 290" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8" />
+            </marker>
+          </defs>
+          <!-- Box 1 -->
+          <rect x="20" y="36" width="215" height="96" rx="12" fill="#162036" stroke="#f97316" stroke-width="1.8"/>
+          <text x="127" y="68" fill="#fdba74" font-size="14" font-weight="700" text-anchor="middle">Record A (MR / HI)</text>
+          <text x="127" y="92" fill="#cbd5e1" font-size="12" text-anchor="middle">7/12 Mutation / Khatauni</text>
+          <text x="127" y="112" fill="#94a3b8" font-size="11" text-anchor="middle">Devanagari numerals &amp; units</text>
+
+          <rect x="20" y="160" width="215" height="96" rx="12" fill="#162036" stroke="#06b6d4" stroke-width="1.8"/>
+          <text x="127" y="192" fill="#67e8f9" font-size="14" font-weight="700" text-anchor="middle">Record B (EN)</text>
+          <text x="127" y="216" fill="#cbd5e1" font-size="12" text-anchor="middle">Survey / NOC / Title Brief</text>
+          <text x="127" y="236" fill="#94a3b8" font-size="11" text-anchor="middle">Metric / sq.ft. / clauses</text>
+
+          <!-- Arrows to center -->
+          <line x1="235" y1="84" x2="310" y2="120" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+          <line x1="235" y1="208" x2="310" y2="175" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+
+          <!-- Box 2 -->
+          <rect x="315" y="34" width="245" height="96" rx="12" fill="#0f172a" stroke="#10b981" stroke-width="1.8"/>
+          <text x="437" y="65" fill="#6ee7b7" font-size="14" font-weight="700" text-anchor="middle">unit_utils.py Pre-Check</text>
+          <text x="437" y="88" fill="#cbd5e1" font-size="12" text-anchor="middle">Deterministic sq.m. normalization</text>
+          <text x="437" y="108" fill="#94a3b8" font-size="11" text-anchor="middle">Returns None on bigha / kanal</text>
+
+          <!-- Box 3 -->
+          <rect x="315" y="158" width="245" height="102" rx="12" fill="#162036" stroke="#6366f1" stroke-width="2"/>
+          <text x="437" y="189" fill="#a5b4fc" font-size="14" font-weight="700" text-anchor="middle">Param2-17B-A2.4B-Thinking</text>
+          <text x="437" y="212" fill="#cbd5e1" font-size="12" text-anchor="middle">Cross-lingual audit + &lt;think&gt; trace</text>
+          <text x="437" y="234" fill="#94a3b8" font-size="11" text-anchor="middle">temperature=0.0 | OpenAI API</text>
+
+          <!-- Arrow between unit_utils and Param2 -->
+          <line x1="437" y1="130" x2="437" y2="154" stroke="#10b981" stroke-width="2" marker-end="url(#arrow)"/>
+
+          <!-- Arrow to Pydantic -->
+          <line x1="560" y1="208" x2="625" y2="155" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+
+          <!-- Box 4 -->
+          <rect x="630" y="92" width="215" height="112" rx="12" fill="#0f172a" stroke="#f59e0b" stroke-width="1.8"/>
+          <text x="737" y="124" fill="#fcd34d" font-size="14" font-weight="700" text-anchor="middle">Pydantic v2 Gatekeeper</text>
+          <text x="737" y="148" fill="#cbd5e1" font-size="12" text-anchor="middle">BhashaMeshAuditResult</text>
+          <text x="737" y="168" fill="#94a3b8" font-size="11" text-anchor="middle">extra="forbid" + 6 fixed fields</text>
+          <text x="737" y="188" fill="#fde68a" font-size="11" text-anchor="middle">1-Shot Error Retry Loop</text>
+
+          <!-- Arrow to UI -->
+          <line x1="845" y1="148" x2="905" y2="148" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrow)"/>
+
+          <!-- Box 5 -->
+          <rect x="910" y="70" width="190" height="156" rx="12" fill="#162036" stroke="#10b981" stroke-width="1.8"/>
+          <text x="1005" y="103" fill="#6ee7b7" font-size="14" font-weight="700" text-anchor="middle">3-Column Audit UI</text>
+          <text x="1005" y="130" fill="#cbd5e1" font-size="12" text-anchor="middle">1. Editable Source Tabs</text>
+          <text x="1005" y="152" fill="#cbd5e1" font-size="12" text-anchor="middle">2. Thinking &amp; Unit Trace</text>
+          <text x="1005" y="174" fill="#cbd5e1" font-size="12" text-anchor="middle">3. Risk + Vernacular Brief</text>
+          <text x="1005" y="202" fill="#94a3b8" font-size="11" text-anchor="middle">Live API or Cached Replay</text>
+        </svg>
+      </div>
+      <div class="grid-2" style="margin-top: 16px;">
+        <div class="card">
+          <h3>Zero-Crash Demo Guarantee</h3>
+          <p><code>run_audit(..., use_cache=...)</code> automatically defaults to live Param 2 when <code>.env</code> credentials are present, and cached deterministic replay otherwise.</p>
+        </div>
+        <div class="card">
+          <h3>Non-Legal-Advice Grounding</h3>
+          <p>Every output includes a mandatory disclaimer, explicit evidence quotes from Record A and B, and actionable revenue-office verification steps.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 4 -->
+    <section class="slide" data-title="Every Model Call">
+      <div class="kicker">Model Integration</div>
+      <h2>Every Param 2 Model Call &amp; Validation Pipeline</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Single-Purpose Audit Call (<code>src/param_client.py</code>)</h3>
+          <ul>
+            <li><strong>Model:</strong> <code>bharatgenai/Param2-17B-A2.4B-Thinking</code></li>
+            <li><strong>Endpoint:</strong> OpenAI-compatible <code>chat.completions.create</code></li>
+            <li><strong>Sampling:</strong> <code>temperature=0.0</code> for deterministic legal/audit extraction</li>
+            <li><strong>Thinking Extraction:</strong> Reads both <code>message.reasoning_content</code> and <code>&lt;think&gt;...&lt;/think&gt;</code> tags cleanly before parsing JSON</li>
+            <li><strong>Self-Healing Retry:</strong> On JSON or Pydantic <code>ValidationError</code>, retries <strong>once</strong> with the exact schema error message</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Strict Output Schema (<code>src/schemas.py</code>)</h3>
+          <pre>{
+  "audit_id": "string",
+  "target_language": "en" | "hi" | "mr",
+  "overall_verdict": "HIGH_RISK_MISMATCH" | "NEEDS_VERIFICATION" | "CONSISTENT",
+  "risk_score": 0..100,
+  "field_comparisons": [
+    "parcel_id", "record_date", "area",
+    "parties", "location", "encumbrance_or_clause"
+  ],
+  "discrepancies": ["AREA_OR_UNIT_DRIFT", ...],
+  "vernacular_summary": "citizen brief in target_language",
+  "verification_checklist": ["..."],
+  "disclaimer": "non-legal-advice notice"
+}</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 5 -->
+    <section class="slide" data-title="Deterministic Unit Discipline">
+      <div class="kicker">Anti-Hallucination Math</div>
+      <h2>Deterministic Indian Land-Unit Engine (<code>unit_utils.py</code>)</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Unambiguous Standard Conversions</h3>
+          <table>
+            <thead>
+              <tr><th>Unit (EN / Devanagari)</th><th>Factor to sq.m.</th><th>Behavior</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Maharashtra Guntha (<code>गुंठे</code>)</td><td><code>101.1714</code></td><td>Exact conversion</td></tr>
+              <tr><td>Acre (<code>एकर / एकड़</code>)</td><td><code>4046.8564</code></td><td>Exact conversion</td></tr>
+              <tr><td>Hectare (<code>हेक्टर / हेक्टेयर</code>)</td><td><code>10000.0</code></td><td>Exact conversion</td></tr>
+              <tr><td>Cent (<code>cent</code>)</td><td><code>40.4686</code></td><td>Exact conversion</td></tr>
+              <tr><td>Square Foot (<code>sq.ft.</code>)</td><td><code>0.092903</code></td><td>Exact conversion</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card">
+          <h3>Intentional Abstention on Regional Units</h3>
+          <table>
+            <thead>
+              <tr><th>Ambiguous Unit</th><th>Return Value</th><th>Audit Status</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Bigha (<code>बीघा / बीघे</code>)</td><td><code>None</code></td><td><span class="badge badge-amber">NEEDS_HUMAN_VERIFICATION</span></td></tr>
+              <tr><td>Kanal (<code>कनाल</code>)</td><td><code>None</code></td><td><span class="badge badge-amber">NEEDS_HUMAN_VERIFICATION</span></td></tr>
+              <tr><td>Marla / Biswa / Katha</td><td><code>None</code></td><td><span class="badge badge-amber">NEEDS_HUMAN_VERIFICATION</span></td></tr>
+            </tbody>
+          </table>
+          <p style="margin-top: 12px;">
+            Parses Devanagari numerals (<code>१२ गुंठे</code> &rarr; <code>1214.06 sq.m.</code>) and flags &le;1% rounding
+            variance (<code>1011.71</code> vs <code>1012 sq.m.</code>) as consistent.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 6 -->
+    <section class="slide" data-title="Case 1 Walkthrough">
+      <div class="kicker">Live App Screenshot — Case 1</div>
+      <h2>Marathi Mutation vs. English Survey: Unit &amp; Boundary Drift</h2>
+      <div class="grid-asymmetric">
+        <div class="shot-frame">
+          <img src="screenshots/01_case1_unit_drift_mismatch.png" alt="Case 1 Streamlit Screenshot" />
+          <div class="shot-caption">Streamlit 3-column UI showing Case 1 (unit_drift_mr_en)</div>
+        </div>
+        <div class="card">
+          <h3><span class="badge badge-red">HIGH_RISK_MISMATCH</span> &nbsp; Risk: 84/100</h3>
+          <ul>
+            <li><strong>Area Drift:</strong> <code>12 गुंठे</code> = <code>1,214.06 sq.m.</code> vs. <code>1,050 sq.m.</code> (<strong>164.06 sq.m. / 13.51% loss</strong>).</li>
+            <li><strong>Parcel Split:</strong> Gat No. <code>142/2</code> vs. subdivided <code>142/2A</code> pending revenue phalani.</li>
+            <li><strong>Unmutated Clause:</strong> <code>2.5m east road widening strip pending mutation</code> missing from 2014 7/12.</li>
+            <li><strong>Cross-Script Match:</strong> <code>रमेश विठ्ठलराव जाधव</code> verified against <code>Ramesh V. Jadhav</code>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 7 -->
+    <section class="slide" data-title="Case 2 Walkthrough">
+      <div class="kicker">Live App Screenshot — Case 2</div>
+      <h2>Hindi Revenue Khatauni vs. English NOC: Heirship &amp; Bigha Risk</h2>
+      <div class="grid-asymmetric">
+        <div class="shot-frame">
+          <img src="screenshots/02_case2_heirship_ambiguous_bigha.png" alt="Case 2 Streamlit Screenshot" />
+          <div class="shot-caption">Streamlit 3-column UI showing Case 2 (heirship_hi_en)</div>
+        </div>
+        <div class="card">
+          <h3><span class="badge badge-red">HIGH_RISK_MISMATCH</span> &nbsp; Risk: 91/100</h3>
+          <ul>
+            <li><strong>Co-Heir Omitted:</strong> 2016 Khatauni names <code>महेश कुमार शर्मा</code> AND <code>कविता देवी</code>; 2024 NOC names only Mahesh K. Sharma.</li>
+            <li><strong>Clause Conflict:</strong> Record A bars transfer without all co-sharers' consent; Record B claims sole authority.</li>
+            <li><strong>Abstention Triggered:</strong> <code>1 बीघा</code> has no state context &rarr; <code>unit_utils</code> returns <code>None</code> &rarr; flagged <code>AMBIGUOUS_REGIONAL_UNIT</code>.</li>
+            <li><strong>Location Abstention:</strong> Missing state/district marked <code>INSUFFICIENT_DATA</code>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 8 -->
+    <section class="slide" data-title="Case 3 & Evaluation Results">
+      <div class="kicker">Evaluation &amp; Baseline</div>
+      <h2>Clean Baseline &amp; Reproducible Evaluation Scorecard</h2>
+      <div class="grid-asymmetric">
+        <div class="shot-frame">
+          <img src="screenshots/03_case3_clean_baseline.png" alt="Case 3 Streamlit Screenshot" />
+          <div class="shot-caption">Case 3 (clean_baseline_mr_en): 10 गुंठे (1,011.71 sq.m.) vs 1,012 sq.m. = CONSISTENT</div>
+        </div>
+        <div>
+          <div class="card" style="margin-bottom: 14px;">
+            <h3><span class="badge badge-green">EVALUATION PASSED</span></h3>
+            <table>
+              <thead><tr><th>Metric</th><th>Result</th></tr></thead>
+              <tbody>
+                <tr><td>Benchmark Verdict Accuracy</td><td><strong>3 / 3 (100%)</strong></td></tr>
+                <tr><td>Discrepancy Category Match</td><td><strong>3 / 3 (100%)</strong></td></tr>
+                <tr><td>Regional Unit Ambiguity Guard</td><td><strong>3 / 3 (100%)</strong></td></tr>
+                <tr><td>Pytest Unit &amp; Mock Retry Suite</td><td><strong>8 / 8 Passed</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="card">
+            <h3>Reproduce in Two Commands</h3>
+            <pre>python evaluation/run_evaluation.py
+pytest -q</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 9 -->
+    <section class="slide" data-title="Summary & Repo Layout">
+      <div class="kicker">Ready For Judges</div>
+      <h2>Hackathon-Ready Repository &amp; Future Roadmap</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Repository Layout</h3>
+          <pre>├── README.md              # Architecture, calls, results
+├── .env.example           # Credential template only
+├── .gitignore             # Ignores .env &amp; caches
+├── requirements.txt       # Minimal pinned dependencies
+├── src/                   # Streamlit UI, Param 2 client, schemas
+├── evaluation/            # Queries, runner, report, pytest
+└── extra/                 # Interactive slides &amp; screenshots</pre>
+        </div>
+        <div class="card">
+          <h3>Next Milestones</h3>
+          <ul>
+            <li><strong>State-Scoped Conversion Tables:</strong> Optional district/tehsil selector for resolving <code>bigha</code> / <code>kanal</code> deterministically.</li>
+            <li><strong>Mahabhulekh / Bhulekh Export Ingestion:</strong> Direct structured parsing of digitally signed 7/12 &amp; Khatauni XML/PDFs.</li>
+            <li><strong>Multi-Deed Chain Timeline:</strong> Chronological mutation chain check across 3+ historical transfers.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="overview-overlay" id="overview"></div>
+
+  <footer class="footer-bar">
+    <div class="controls">
+      <button class="btn" id="prevBtn">&larr; Prev</button>
+      <button class="btn" id="nextBtn">Next &rarr;</button>
+      <button class="btn" id="overviewBtn">Grid (G)</button>
+    </div>
+    <div class="dots" id="dots"></div>
+    <div style="font-size: 0.78rem; color: var(--muted);">Keys: &larr; / &rarr; / Space &middot; G = Grid</div>
+  </footer>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const dotsEl = document.getElementById('dots');
+    const counterEl = document.getElementById('slideCounter');
+    const fillEl = document.getElementById('progressFill');
+    const overviewEl = document.getElementById('overview');
+    let idx = 0;
+
+    slides.forEach((s, i) => {
+      const dot = document.createElement('div');
+      dot.className = 'dot' + (i === 0 ? ' active' : '');
+      dot.title = `${i + 1}. ${s.dataset.title || ''}`;
+      dot.addEventListener('click', () => goTo(i));
+      dotsEl.appendChild(dot);
+
+      const thumb = document.createElement('div');
+      thumb.className = 'thumb';
+      thumb.innerHTML = `
+        <div class="thumb-num">SLIDE ${i + 1}</div>
+        <div class="thumb-title">${s.dataset.title || 'Slide'}</div>
+        <div class="thumb-sub">${(s.querySelector('.kicker') || {}).textContent || ''}</div>
+      `;
+      thumb.addEventListener('click', () => {
+        overviewEl.classList.remove('open');
+        goTo(i);
+      });
+      overviewEl.appendChild(thumb);
+    });
+
+    function goTo(nextIdx) {
+      if (nextIdx < 0 || nextIdx >= slides.length) return;
+      slides.forEach((s, i) => {
+        s.classList.remove('active', 'prev');
+        if (i === nextIdx) s.classList.add('active');
+        else if (i < nextIdx) s.classList.add('prev');
+      });
+      Array.from(dotsEl.children).forEach((d, i) => d.classList.toggle('active', i === nextIdx));
+      idx = nextIdx;
+      counterEl.textContent = `${idx + 1} / ${slides.length}`;
+      fillEl.style.width = `${((idx + 1) / slides.length) * 100}%`;
+    }
+
+    document.getElementById('prevBtn').addEventListener('click', () => goTo(idx - 1));
+    document.getElementById('nextBtn').addEventListener('click', () => goTo(idx + 1));
+    document.getElementById('overviewBtn').addEventListener('click', () => overviewEl.classList.toggle('open'));
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); goTo(idx + 1); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(idx - 1); }
+      else if (e.key.toLowerCase() === 'g') { overviewEl.classList.toggle('open'); }
+      else if (e.key === 'Escape') { overviewEl.classList.remove('open'); }
+    });
+  </script>
+</body>
+</html>

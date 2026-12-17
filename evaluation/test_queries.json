@@ -1,0 +1,40 @@
+[
+  {
+    "query_id": "eval_01_unit_drift_mr_en",
+    "case_ref": "unit_drift_mr_en",
+    "languages": ["mr", "en"],
+    "target_language": "en",
+    "expected_verdict": "HIGH_RISK_MISMATCH",
+    "expected_categories": [
+      "AREA_OR_UNIT_DRIFT",
+      "PARCEL_OR_BOUNDARY_MISMATCH",
+      "CLAUSE_OR_ENCUMBRANCE_GAP"
+    ],
+    "expected_area_ambiguous": false,
+    "notes": "Marathi 2014 7/12 (12 gunthe = 1214.06 sq.m., Gat 142/2) vs English 2023 survey (1,050 sq.m., Gat 142/2A, pending road-widening mutation)."
+  },
+  {
+    "query_id": "eval_02_heirship_hi_en",
+    "case_ref": "heirship_hi_en",
+    "languages": ["hi", "en"],
+    "target_language": "en",
+    "expected_verdict": "HIGH_RISK_MISMATCH",
+    "expected_categories": [
+      "PARTY_OR_HEIRSHIP_MISMATCH",
+      "CLAUSE_OR_ENCUMBRANCE_GAP",
+      "AMBIGUOUS_REGIONAL_UNIT"
+    ],
+    "expected_area_ambiguous": true,
+    "notes": "Hindi 2016 Khatauni naming 2 heirs and '1 बीघा' (no state) vs English 2024 NOC naming 1 heir and 0.25 hectare."
+  },
+  {
+    "query_id": "eval_03_clean_baseline_mr_en",
+    "case_ref": "clean_baseline_mr_en",
+    "languages": ["mr", "en"],
+    "target_language": "en",
+    "expected_verdict": "CONSISTENT",
+    "expected_categories": [],
+    "expected_area_ambiguous": false,
+    "notes": "Consistent Marathi 7/12 and English summary (10 gunthe = 1011.71 sq.m. vs 1,012 sq.m., Gat 310/4)."
+  }
+]

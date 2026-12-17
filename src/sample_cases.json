@@ -1,0 +1,248 @@
+[
+  {
+    "id": "unit_drift_mr_en",
+    "title": "Case 1: Marathi Mutation vs. English Survey Extract (Unit & Boundary Drift)",
+    "description": "2014 Marathi 7/12 mutation note for Gat No. 142/2 (12 Gunthe) vs. 2023 English survey layout extract for Survey/Gat No. 142/2A (1,050 sq.m.) with an unmutated road-widening strip.",
+    "record_a": "गाव नमुना क्र. ७/१२ व फेरफार नोंद क्र. ४८२ (दिनांक: १४/०८/२०१४)\nगाव: शिरूर, तालुका: शिरूर, जिल्हा: पुणे, महाराष्ट्र\nगट क्र.: १४२/२\nक्षेत्रफळ: १२ गुंठे (० हे. १२ आर)\nवारस नोंद: कै. सदाशिवराव देशमुख यांचे मृत्यूनंतर वारस श्रीमती सुनीता सदाशिवराव देशमुख यांचेकडून खरेदीखत क्र. ३१०४/२०१४ अन्वये श्री. रमेश विठ्ठलराव जाधव यांचे नावे हस्तांतरित.\nशेरा: बोजा निरंक.",
+    "record_b": "SURVEY & LAYOUT EXTRACT (Date: 2023-11-09)\nLocation: Village Shirur, Taluka Shirur, District Pune, Maharashtra\nSurvey / Gat No.: 142/2A\nMeasured Plot Area: 1,050 sq.m.\nRecorded Holder: Ramesh V. Jadhav\nRemarks: 2.5m east road widening strip pending mutation; subdivision 142/2A subject to final revenue phalani.",
+    "cached_thinking": "1. Identify language & source: Record A is a 2014 Marathi mutation note from Shirur, Pune, Maharashtra. Record B is a 2023 English survey/layout extract for the same village.\n2. Compare parcel identifiers: Record A specifies Gat No. 142/2 (गट क्र. १४२/२). Record B specifies Survey / Gat No. 142/2A with remark 'subdivision 142/2A subject to final revenue phalani'. Subdivision 2A is not reflected in the 2014 record.\n3. Compare area using deterministic Maharashtra Guntha factor: 12 Gunthe * 101.1714 sq.m./guntha = 1214.06 sq.m. Record B states 1,050 sq.m. Difference is 164.06 sq.m. (~13.51% lower in Record B).\n4. Compare parties: Record A transfers from heir Sunita Sadashivrao Deshmukh to Ramesh Vitthalrao Jadhav. Record B lists Ramesh V. Jadhav — consistent transliteration/abbreviation.\n5. Compare clauses/encumbrances: Record A notes no encumbrance ('बोजा निरंक'). Record B notes '2.5m east road widening strip pending mutation' and pending subdivision phalani.\n6. Synthesize risk: Significant area loss (~164 sq.m.), unmutated subdivision suffix, and pending road widening reservation warrant HIGH_RISK_MISMATCH.",
+    "cached_result": {
+      "audit_id": "audit-unit-drift-mr-en-001",
+      "target_language": "en",
+      "overall_verdict": "HIGH_RISK_MISMATCH",
+      "risk_score": 84,
+      "field_comparisons": [
+        {
+          "field_name": "parcel_id",
+          "record_a_raw": "गट क्र. १४२/२ (Gat No. 142/2)",
+          "record_b_raw": "Survey / Gat No. 142/2A",
+          "normalized_comparison": "142/2 vs. 142/2A (subdivision suffix 'A' pending final revenue phalani in Record B)",
+          "status": "MISMATCH"
+        },
+        {
+          "field_name": "record_date",
+          "record_a_raw": "१४/०८/२०१४ (2014-08-14)",
+          "record_b_raw": "2023-11-09",
+          "normalized_comparison": "2014-08-14 (mutation) precedes 2023-11-09 (survey extract) by ~9 years",
+          "status": "NEEDS_HUMAN_VERIFICATION"
+        },
+        {
+          "field_name": "area",
+          "record_a_raw": "१२ गुंठे (12 Gunthe / 0.12 Ha)",
+          "record_b_raw": "1,050 sq.m.",
+          "normalized_comparison": "12 Maharashtra gunthe = 1,214.06 sq.m. vs. 1,050.00 sq.m. (deficit of 164.06 sq.m. / 13.51%)",
+          "status": "MISMATCH"
+        },
+        {
+          "field_name": "parties",
+          "record_a_raw": "सुनीता सदाशिवराव देशमुख -> रमेश विठ्ठलराव जाधव",
+          "record_b_raw": "Ramesh V. Jadhav",
+          "normalized_comparison": "Ramesh Vitthalrao Jadhav matches Ramesh V. Jadhav across Devanagari and Latin scripts",
+          "status": "MATCH"
+        },
+        {
+          "field_name": "location",
+          "record_a_raw": "गाव: शिरूर, तालुका: शिरूर, जिल्हा: पुणे, महाराष्ट्र",
+          "record_b_raw": "Village Shirur, Taluka Shirur, District Pune, Maharashtra",
+          "normalized_comparison": "Shirur, Taluka Shirur, District Pune, Maharashtra (exact match)",
+          "status": "MATCH"
+        },
+        {
+          "field_name": "encumbrance_or_clause",
+          "record_a_raw": "बोजा निरंक (No encumbrance recorded)",
+          "record_b_raw": "2.5m east road widening strip pending mutation; subdivision 142/2A subject to final revenue phalani",
+          "normalized_comparison": "Record B introduces an unmutated 2.5m road-widening reservation and pending phalani absent from Record A",
+          "status": "MISMATCH"
+        }
+      ],
+      "discrepancies": [
+        {
+          "discrepancy_id": "DISC-01",
+          "category": "AREA_OR_UNIT_DRIFT",
+          "severity": "HIGH",
+          "evidence_a": "१२ गुंठे (12 Gunthe = 1,214.06 sq.m.)",
+          "evidence_b": "1,050 sq.m.",
+          "explanation": "Converting 12 Maharashtra gunthe at 101.1714 sq.m./guntha yields 1,214.06 sq.m., which is 164.06 sq.m. (13.51%) larger than the 1,050 sq.m. measured in the 2023 survey layout extract."
+        },
+        {
+          "discrepancy_id": "DISC-02",
+          "category": "PARCEL_OR_BOUNDARY_MISMATCH",
+          "severity": "HIGH",
+          "evidence_a": "गट क्र. १४२/२",
+          "evidence_b": "Survey / Gat No. 142/2A",
+          "explanation": "Record B cites subdivided parcel 142/2A and states subdivision is subject to final revenue phalani, whereas Record A reflects undivided Gat No. 142/2."
+        },
+        {
+          "discrepancy_id": "DISC-03",
+          "category": "CLAUSE_OR_ENCUMBRANCE_GAP",
+          "severity": "MEDIUM",
+          "evidence_a": "बोजा निरंक",
+          "evidence_b": "2.5m east road widening strip pending mutation",
+          "explanation": "A 2.5m road-widening deduction on the east boundary is noted as pending mutation in Record B, potentially explaining part of the area reduction without an updated 7/12 entry."
+        }
+      ],
+      "vernacular_summary": "High-risk mismatch detected between the 2014 Marathi 7/12 mutation note and the 2023 English survey extract. The recorded area drops from 12 Gunthe (1,214.06 sq.m.) to 1,050 sq.m. (a 164.06 sq.m. gap), the parcel identifier changes from Gat No. 142/2 to subdivided 142/2A pending phalani, and a 2.5m eastern road-widening strip is awaiting revenue mutation.",
+      "verification_checklist": [
+        "Obtain the latest digitally signed 7/12 extract and Ferfar (mutation register) for Gat No. 142/2 and 142/2A from Mahabhulekh.",
+        "Verify the Taluka Inspector of Land Records (TILR) Mojni / Pot-Hissa measurement map showing the 2.5m east road-widening deduction.",
+        "Confirm whether compensation or TDR was issued for the road-widening strip and complete the pending mutation before transaction."
+      ],
+      "disclaimer": "Informational audit only — not legal advice. Verify all findings against certified revenue records and consult a qualified property advocate before executing any transaction."
+    }
+  },
+  {
+    "id": "heirship_hi_en",
+    "title": "Case 2: Hindi Revenue Heirship vs. English NOC (Co-Heir Omission & Ambiguous Bigha)",
+    "description": "2016 Hindi revenue entry naming two heirs (Mahesh Kumar Sharma & Kavita Devi) and '1 बीघा' without state context vs. 2024 English NOC listing only one heir and '0.25 hectare'.",
+    "record_a": "राजस्व खतौनी उद्धरण (दिनांक: 2016-05-12)\nखाता संख्या: 88/1\nमूल स्वर्गवासी खातेदार: स्व. रामप्रसाद शर्मा\nदर्ज उत्तराधिकारी (वारिस): १) महेश कुमार शर्मा पुत्र स्व. रामप्रसाद शर्मा, २) कविता देवी पुत्री स्व. रामप्रसाद शर्मा (संयुक्त खातेदार)\nक्षेत्रफल: 1 बीघा (कृषि भूमि)\nटिप्पणी: संयुक्त वारिसान हक बकाया, बिना सभी सह-खातेदारों की सहमति के अंतरण वर्जित।",
+    "record_b": "NO OBJECTION CERTIFICATE & SALE AGREEMENT DRAFT (Date: 2024-03-18)\nKhata No.: 88/1\nSole Seller / Declarant: Mahesh K. Sharma\nDeclared Area: 0.25 hectare\nClause: Declarant represents sole peaceful possession and authority to transfer the entire scheduled land; no co-owner consent attached.",
+    "cached_thinking": "1. Identify records: Record A is a Hindi revenue khatauni excerpt dated 2016-05-12 for Khata 88/1. Record B is an English 2024 NOC/sale agreement draft for Khata 88/1.\n2. Check parcel & date: Khata 88/1 matches across both records. Dates (2016-05-12 vs. 2024-03-18) show an 8-year gap with no intervening partition or relinquishment deed cited.\n3. Check parties/heirship: Record A explicitly names deceased holder Late Ramprasad Sharma and TWO joint heirs: Mahesh Kumar Sharma and Kavita Devi, with a restriction barring transfer without consent of all co-sharers. Record B lists ONLY Mahesh K. Sharma as sole seller/declarant and omits Kavita Devi's consent.\n4. Check area & unit ambiguity: Record A states '1 बीघा' with NO state or district specified. Because a bigha varies widely across Indian states (e.g., ~1,337 sq.m. to ~2,529+ sq.m.), deterministic conversion is impossible and must return None / NEEDS_HUMAN_VERIFICATION. Record B states 0.25 hectare (= 2,500 sq.m.).\n5. Check location: Neither record provides village/tehsil/district/state — mark location as INSUFFICIENT_DATA.\n6. Verdict: HIGH_RISK_MISMATCH due to omitted co-heir Kavita Devi and contradictory sole-authority claim, plus AMBIGUOUS_REGIONAL_UNIT for uncontextualized '1 बीघा'.",
+    "cached_result": {
+      "audit_id": "audit-heirship-hi-en-002",
+      "target_language": "en",
+      "overall_verdict": "HIGH_RISK_MISMATCH",
+      "risk_score": 91,
+      "field_comparisons": [
+        {
+          "field_name": "parcel_id",
+          "record_a_raw": "खाता संख्या: 88/1",
+          "record_b_raw": "Khata No.: 88/1",
+          "normalized_comparison": "Khata 88/1 matches across Hindi and English records",
+          "status": "MATCH"
+        },
+        {
+          "field_name": "record_date",
+          "record_a_raw": "2016-05-12",
+          "record_b_raw": "2024-03-18",
+          "normalized_comparison": "2016-05-12 revenue entry vs. 2024-03-18 draft NOC (no intervening partition/relinquishment deed shown)",
+          "status": "NEEDS_HUMAN_VERIFICATION"
+        },
+        {
+          "field_name": "area",
+          "record_a_raw": "1 बीघा",
+          "record_b_raw": "0.25 hectare",
+          "normalized_comparison": "0.25 hectare = 2,500.00 sq.m.; '1 बीघा' cannot be deterministically converted without state/district context",
+          "status": "NEEDS_HUMAN_VERIFICATION"
+        },
+        {
+          "field_name": "parties",
+          "record_a_raw": "महेश कुमार शर्मा एवं कविता देवी (संयुक्त वारिस)",
+          "record_b_raw": "Mahesh K. Sharma (Sole Seller / Declarant)",
+          "normalized_comparison": "Co-heir Kavita Devi (कविता देवी) recorded in Record A is completely omitted from Record B",
+          "status": "MISMATCH"
+        },
+        {
+          "field_name": "location",
+          "record_a_raw": null,
+          "record_b_raw": null,
+          "normalized_comparison": "State, district, tehsil, and village are absent in both records",
+          "status": "INSUFFICIENT_DATA"
+        },
+        {
+          "field_name": "encumbrance_or_clause",
+          "record_a_raw": "बिना सभी सह-खातेदारों की सहमति के अंतरण वर्जित",
+          "record_b_raw": "Declarant represents sole peaceful possession and authority to transfer; no co-owner consent attached",
+          "normalized_comparison": "Record B claims sole transfer authority in direct conflict with Record A's joint co-sharer consent restriction",
+          "status": "MISMATCH"
+        }
+      ],
+      "discrepancies": [
+        {
+          "discrepancy_id": "DISC-01",
+          "category": "PARTY_OR_HEIRSHIP_MISMATCH",
+          "severity": "HIGH",
+          "evidence_a": "दर्ज उत्तराधिकारी: १) महेश कुमार शर्मा, २) कविता देवी (संयुक्त खातेदार)",
+          "evidence_b": "Sole Seller / Declarant: Mahesh K. Sharma",
+          "explanation": "The 2016 Hindi revenue record establishes joint heirship between Mahesh Kumar Sharma and Kavita Devi, whereas the 2024 English NOC names only Mahesh K. Sharma as sole seller without co-heir consent."
+        },
+        {
+          "discrepancy_id": "DISC-02",
+          "category": "CLAUSE_OR_ENCUMBRANCE_GAP",
+          "severity": "HIGH",
+          "evidence_a": "बिना सभी सह-खातेदारों की सहमति के अंतरण वर्जित।",
+          "evidence_b": "no co-owner consent attached",
+          "explanation": "Record A bars transfer without the consent of all co-sharers, directly contradicting the sole-authority representation in Record B."
+        },
+        {
+          "discrepancy_id": "DISC-03",
+          "category": "AMBIGUOUS_REGIONAL_UNIT",
+          "severity": "MEDIUM",
+          "evidence_a": "1 बीघा (no state/district specified)",
+          "evidence_b": "0.25 hectare (2,500 sq.m.)",
+          "explanation": "A 'bigha' has no uniform national square-meter definition and varies significantly by state and district (e.g., pucca vs. kachcha bigha). Without state context, equivalence to 0.25 hectare cannot be confirmed automatically."
+        }
+      ],
+      "vernacular_summary": "High-risk heirship and authority conflict detected. The 2016 Hindi khatauni lists both Mahesh Kumar Sharma and Kavita Devi as joint heirs of Khata 88/1 and prohibits transfer without all co-sharers' consent, while the 2024 English NOC names only Mahesh K. Sharma without Kavita Devi's consent. Additionally, '1 Bigha' lacks state context and requires manual regional verification against '0.25 hectare'.",
+      "verification_checklist": [
+        "Obtain a current certified Khatauni/Jamabandi extract to verify whether Kavita Devi relinquished or partitioned her share after 2016.",
+        "Require registered consent/NOC or joinder of co-heir Kavita Devi before proceeding with any conveyance.",
+        "Confirm the exact state, district, and tehsil revenue conversion factor for '1 Bigha' against 0.25 hectare (2,500 sq.m.)."
+      ],
+      "disclaimer": "Informational audit only — not legal advice. Verify all findings against certified revenue records and consult a qualified property advocate before executing any transaction."
+    }
+  },
+  {
+    "id": "clean_baseline_mr_en",
+    "title": "Case 3: Bilingual Marathi & English Baseline (Consistent Parcel, Owner & Area)",
+    "description": "Consistent Marathi 7/12 extract and English title summary for Gat No. 310/4 (10 Gunthe = 1,011.71 sq.m. vs. 1,012 sq.m.).",
+    "record_a": "गाव नमुना क्र. ७/१२ (दिनांक: ०५/०१/२०२४)\nगाव: लोणी काळभोर, तालुका: हवेली, जिल्हा: पुणे, महाराष्ट्र\nगट क्र.: ३१०/४\nक्षेत्रफळ: १० गुंठे\nभोगवटादार नाव: श्री. अनंतराव केशवराव कुलकर्णी\nइतर अधिकार / बोजा: निरंक (कोणताही बोजा नाही).",
+    "record_b": "ENGLISH TITLE & REVENUE SUMMARY (Date: 2024-01-05)\nLocation: Village Loni Kalbhor, Taluka Haveli, District Pune, Maharashtra\nGat No.: 310/4\nArea: 1,012 sq.m.\nOwner / Occupant: Anantrao Keshavrao Kulkarni\nEncumbrances: Nil (clear of registered charges).",
+    "cached_thinking": "1. Identify records: Record A is a Marathi 7/12 extract dated 05/01/2024 for Loni Kalbhor, Haveli, Pune, Maharashtra. Record B is an English summary dated 2024-01-05 for the same location.\n2. Compare parcel ID: गट क्र. ३१०/४ matches Gat No. 310/4.\n3. Compare dates: ०५/०१/२०२४ (2024-01-05) matches 2024-01-05.\n4. Compare area: 10 Maharashtra gunthe * 101.1714 sq.m. = 1,011.714 sq.m., which rounds to 1,012 sq.m. (difference 0.29 sq.m., ~0.03% — standard integer rounding).\n5. Compare parties: श्री. अनंतराव केशवराव कुलकर्णी matches Anantrao Keshavrao Kulkarni.\n6. Compare encumbrances: बोजा निरंक matches Encumbrances: Nil.\n7. Result: CONSISTENT with very low risk score (4) and zero discrepancies.",
+    "cached_result": {
+      "audit_id": "audit-clean-baseline-mr-en-003",
+      "target_language": "en",
+      "overall_verdict": "CONSISTENT",
+      "risk_score": 4,
+      "field_comparisons": [
+        {
+          "field_name": "parcel_id",
+          "record_a_raw": "गट क्र. ३१०/४",
+          "record_b_raw": "Gat No. 310/4",
+          "normalized_comparison": "Gat No. 310/4 matches across Devanagari and Latin numerals",
+          "status": "MATCH"
+        },
+        {
+          "field_name": "record_date",
+          "record_a_raw": "०५/०१/२०२४",
+          "record_b_raw": "2024-01-05",
+          "normalized_comparison": "2024-01-05 exact date match",
+          "status": "MATCH"
+        },
+        {
+          "field_name": "area",
+          "record_a_raw": "१० गुंठे",
+          "record_b_raw": "1,012 sq.m.",
+          "normalized_comparison": "10 Maharashtra gunthe = 1,011.71 sq.m. vs. 1,012.00 sq.m. (0.29 sq.m. / 0.03% rounding difference)",
+          "status": "MATCH"
+        },
+        {
+          "field_name": "parties",
+          "record_a_raw": "श्री. अनंतराव केशवराव कुलकर्णी",
+          "record_b_raw": "Anantrao Keshavrao Kulkarni",
+          "normalized_comparison": "Anantrao Keshavrao Kulkarni exact cross-script match",
+          "status": "MATCH"
+        },
+        {
+          "field_name": "location",
+          "record_a_raw": "गाव: लोणी काळभोर, तालुका: हवेली, जिल्हा: पुणे, महाराष्ट्र",
+          "record_b_raw": "Village Loni Kalbhor, Taluka Haveli, District Pune, Maharashtra",
+          "normalized_comparison": "Loni Kalbhor, Haveli, Pune, Maharashtra exact match",
+          "status": "MATCH"
+        },
+        {
+          "field_name": "encumbrance_or_clause",
+          "record_a_raw": "निरंक (कोणताही बोजा नाही)",
+          "record_b_raw": "Nil (clear of registered charges)",
+          "normalized_comparison": "Both records confirm zero recorded encumbrances",
+          "status": "MATCH"
+        }
+      ],
+      "discrepancies": [],
+      "vernacular_summary": "All checked fields are consistent between the Marathi 7/12 extract and the English title summary. Gat No. 310/4, owner Anantrao Keshavrao Kulkarni, date 2024-01-05, nil encumbrances, and area (10 Gunthe = 1,011.71 sq.m. rounded to 1,012 sq.m.) align cleanly.",
+      "verification_checklist": [
+        "Download a fresh digitally signed 7/12 extract and Index II search prior to final registration as routine due diligence."
+      ],
+      "disclaimer": "Informational audit only — not legal advice. Verify all findings against certified revenue records and consult a qualified property advocate before executing any transaction."
+    }
+  }
+]
